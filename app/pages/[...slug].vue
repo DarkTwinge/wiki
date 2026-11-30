@@ -2,10 +2,10 @@
 import type { ContentNavigationItem } from '@nuxt/content'
 import { findPageBreadcrumb } from '@nuxt/content/utils'
 import { mapContentNavigation } from '@nuxt/ui/utils/content'
-import { normalizePath, withOpenState } from '~/utils/navigation'
 
 const route = useRoute()
 const navigation = inject<Ref<ContentNavigationItem[] | null>>('navigation')
+const sidebarNavigation = inject<Ref<ContentNavigationItem[]>>('sidebarNavigation')
 
 const { data: page } = await useAsyncData('page-' + route.path, () => {
   return queryCollection('content').path(route.path).first()
@@ -18,21 +18,6 @@ if (!page.value) {
 const { data: surround } = await useAsyncData('surround-' + route.path, () => {
   return queryCollectionItemSurroundings('content', route.path)
 })
-
-// The sidebar only lists the section the reader is in (e.g. "Server Information").
-// Pages that are not part of a multi-page section (home, Rules) get no sidebar.
-const section = computed(() => {
-  const current = normalizePath(route.path)
-  const top = (navigation?.value ?? []).find(item =>
-    item.path !== '/' && (current === item.path || current.startsWith(item.path + '/')),
-  )
-  return top?.children?.length ? top : null
-})
-
-// Only the groups containing the current page start open.
-const sectionNavigation = computed(() =>
-  withOpenState(section.value?.children ?? [], route.path),
-)
 
 const breadcrumb = computed(() =>
   mapContentNavigation(findPageBreadcrumb(navigation?.value ?? [], page.value?.path))
@@ -48,16 +33,10 @@ useSeoMeta({
 <template>
   <UContainer v-if="page">
     <UPage>
-      <template
-        v-if="section"
-        #left
-      >
+      <template #left>
         <UPageAside>
-          <p class="mb-3 text-sm font-semibold text-highlighted">
-            {{ section.title }}
-          </p>
           <UContentNavigation
-            :navigation="sectionNavigation"
+            :navigation="sidebarNavigation ?? []"
             highlight
           />
         </UPageAside>

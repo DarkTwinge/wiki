@@ -4,18 +4,13 @@ const { data: files } = useLazyAsyncData('search', () => queryCollectionSearchSe
   server: false,
 })
 
-// Top-level sections shown in the header (the home page is reached via the logo).
-const headerLinks = computed(() =>
-  (navigation.value ?? [])
-    .filter(item => item.path !== '/')
-    .map(item => ({ label: item.title, to: item.path })),
-)
-
 provide('navigation', navigation)
 
-// Mobile menu: the whole tree, with only the current branch open.
+// The sidebar (and the mobile menu) show the whole tree, with every section
+// collapsed except the one containing the current page.
 const route = useRoute()
-const mobileNavigation = computed(() => withOpenState(navigation.value ?? [], route.path))
+const sidebarNavigation = computed(() => withOpenState(navigation.value ?? [], route.path))
+provide('sidebarNavigation', sidebarNavigation)
 
 useHead({
   htmlAttrs: { lang: 'en' },
@@ -34,11 +29,6 @@ useSeoMeta({
       title="In Mani Ylem"
       to="/"
     >
-      <UNavigationMenu
-        :items="headerLinks"
-        variant="link"
-      />
-
       <template #right>
         <UContentSearchButton />
         <UColorModeButton />
@@ -46,7 +36,7 @@ useSeoMeta({
 
       <template #body>
         <UContentNavigation
-          :navigation="mobileNavigation"
+          :navigation="sidebarNavigation"
           highlight
         />
       </template>
