@@ -1,5 +1,5 @@
 ---
-title: "Spells"
+title: "Spells / Magery"
 navigation:
   title: Overview
 status: needs-review

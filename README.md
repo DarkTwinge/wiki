@@ -27,10 +27,10 @@ The folders match the sections of the site:
 
 | On the website | File in the `content` folder |
 | --- | --- |
-| `/rules/` | `03.rules.md` |
-| `/getting-started/installation-guide/` | `02.getting-started/02.installation-guide.md` |
-| `/server-information/housing/house-decay/` | `04.server-information/10.housing/01.house-decay.md` |
-| `/server-information/skills/anatomy/` | `04.server-information/12.skills/02.anatomy.md` |
+| `/server/rules/` | `01.server/02.rules.md` |
+| `/server/getting-started/installation-guide/` | `01.server/03.getting-started/02.installation-guide.md` |
+| `/gameplay/housing/house-decay/` | `02.gameplay/06.housing/01.house-decay.md` |
+| `/skills/anatomy/` | `03.skills/02.anatomy.md` |
 
 The numbers at the start of file and folder names (`03.`, `12.`) only control
 the **order** pages appear in the menu. They are not part of the web address.
@@ -60,7 +60,7 @@ Normal text. **Bold text.** *Italic text.*
 2. Another step
 
 [Link text](https://example.com)
-[Link to another wiki page](/rules)
+[Link to another wiki page](/server/rules)
 ```
 
 At the very top of every file is a small block between two `---` lines. **Leave
@@ -107,7 +107,7 @@ through a fork. If you've been added as a contributor:
 ### Adding a brand new page
 
 1. Open the folder where the page belongs (for example
-   [`content/04.server-information/19.dungeons`](https://github.com/In-Mani-Ylem/wiki/tree/main/content/04.server-information/19.dungeons)).
+   [`content/02.gameplay/03.dungeons`](https://github.com/In-Mani-Ylem/wiki/tree/main/content/02.gameplay/03.dungeons)).
 2. Click **Add file → Create new file**.
 3. Name it with a number, a short lowercase name and `.md`, for example
    `02.my-dungeon.md`. Use dashes instead of spaces. The number decides where

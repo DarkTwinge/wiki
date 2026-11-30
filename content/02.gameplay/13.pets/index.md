@@ -1,5 +1,5 @@
 ---
-title: "Pets"
+title: "Taming / Mounts / Pets"
 navigation:
   title: Overview
 status: needs-review

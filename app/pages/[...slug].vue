@@ -19,9 +19,13 @@ const { data: surround } = await useAsyncData('surround-' + route.path, () => {
   return queryCollectionItemSurroundings('content', route.path)
 })
 
+// Folders without an index page (such as "Circles") have nothing to link to,
+// so their breadcrumb entry is shown as plain text instead of a dead link.
 const breadcrumb = computed(() =>
-  mapContentNavigation(findPageBreadcrumb(navigation?.value ?? [], page.value?.path))
-    .map(({ icon, ...link }) => link),
+  mapContentNavigation(
+    findPageBreadcrumb(navigation?.value ?? [], page.value?.path)
+      .map(item => (item.page === false ? { ...item, path: '' } : item)),
+  ).map(({ icon, ...link }) => link),
 )
 
 useSeoMeta({
