@@ -13,6 +13,10 @@ const headerLinks = computed(() =>
 
 provide('navigation', navigation)
 
+// Mobile menu: the whole tree, with only the current branch open.
+const route = useRoute()
+const mobileNavigation = computed(() => withOpenState(navigation.value ?? [], route.path))
+
 useHead({
   htmlAttrs: { lang: 'en' },
 })
@@ -42,7 +46,7 @@ useSeoMeta({
 
       <template #body>
         <UContentNavigation
-          :navigation="navigation ?? []"
+          :navigation="mobileNavigation"
           highlight
         />
       </template>
