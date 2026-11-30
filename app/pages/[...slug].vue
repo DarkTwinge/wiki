@@ -2,6 +2,7 @@
 import type { ContentNavigationItem } from '@nuxt/content'
 import { findPageBreadcrumb } from '@nuxt/content/utils'
 import { mapContentNavigation } from '@nuxt/ui/utils/content'
+import { normalizePath, withOpenState } from '~/utils/navigation'
 
 const route = useRoute()
 const navigation = inject<Ref<ContentNavigationItem[] | null>>('navigation')
