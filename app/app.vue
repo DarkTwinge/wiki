@@ -6,11 +6,11 @@ const { data: files } = useLazyAsyncData('search', () => queryCollectionSearchSe
 
 provide('navigation', navigation)
 
-// The sidebar (and the mobile menu) show the whole tree, with every section
-// collapsed except the one containing the current page.
+// The mobile menu shows the whole tree, with every section collapsed except the one
+// containing the current page. (The desktop sidebar does the same in pages/[...slug].vue,
+// from the page's own route, because this app-level route lags behind during navigation.)
 const route = useRoute()
 const sidebarNavigation = computed(() => withOpenState(navigation.value ?? [], route.path))
-provide('sidebarNavigation', sidebarNavigation)
 
 useHead({
   htmlAttrs: { lang: 'en' },

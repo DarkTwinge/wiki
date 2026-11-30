@@ -24,11 +24,5 @@ export default defineNuxtConfig({
     // '/' locally; the Pages workflow sets NUXT_APP_BASE_URL=/wiki/ for the project site.
     baseURL: process.env.NUXT_APP_BASE_URL || '/',
   },
-  nitro: {
-    prerender: {
-      // Pages hidden from the sidebar have no inbound links for the crawler to follow.
-      routes: ['/formatting-guide'],
-    },
-  },
   compatibilityDate: '2026-11-29',
 })

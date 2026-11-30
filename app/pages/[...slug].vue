@@ -5,7 +5,10 @@ import { mapContentNavigation } from '@nuxt/ui/utils/content'
 
 const route = useRoute()
 const navigation = inject<Ref<ContentNavigationItem[] | null>>('navigation')
-const sidebarNavigation = inject<Ref<ContentNavigationItem[]>>('sidebarNavigation')
+
+// Open state has to come from this page's own route: the app-level route still points at
+// the previous page while this one is being created, which opened the wrong group.
+const sidebarNavigation = computed(() => withOpenState(navigation?.value ?? [], route.path))
 
 const { data: page } = await useAsyncData('page-' + route.path, () => {
   return queryCollection('content').path(route.path).first()
@@ -40,7 +43,7 @@ useSeoMeta({
       <template #left>
         <UPageAside>
           <UContentNavigation
-            :navigation="sidebarNavigation ?? []"
+            :navigation="sidebarNavigation"
             highlight
           />
         </UPageAside>
