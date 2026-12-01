@@ -5,6 +5,47 @@ export function normalizePath(path: string): string {
   return path.replace(/\/+$/, '') || '/'
 }
 
+type OrderedNavItem = ContentNavigationItem & { sidebar_position?: number | null }
+
+/**
+ * Nuxt Content lists pages in filename order. Pages are named for their address
+ * (`veterinary.md`), and `sidebar_position` decides where they sit in the menu.
+ */
+export function sortBySidebarPosition(items: OrderedNavItem[]): OrderedNavItem[] {
+  return items
+    .map(item => (
+      item.children?.length
+        ? { ...item, children: sortBySidebarPosition(item.children) }
+        : item
+    ))
+    .sort((a, b) => {
+      const ao = a.sidebar_position ?? Number.POSITIVE_INFINITY
+      const bo = b.sidebar_position ?? Number.POSITIVE_INFINITY
+      if (ao !== bo) return ao - bo
+      return (a.title ?? '').localeCompare(b.title ?? '', 'en', { sensitivity: 'base' })
+    })
+}
+
+/** Previous and next page, in menu order. Folder labels that are not pages are skipped. */
+export function pageSurround(items: ContentNavigationItem[], currentPath: string): [ContentNavigationItem | null, ContentNavigationItem | null] {
+  const flat = flattenNav(items)
+  const path = normalizePath(currentPath)
+  const index = flat.findIndex(item => normalizePath(item.path) === path)
+  if (index === -1) return [null, null]
+  return [flat[index - 1] ?? null, flat[index + 1] ?? null]
+}
+
+function flattenNav(items: ContentNavigationItem[]): ContentNavigationItem[] {
+  return items.flatMap((item) => {
+    const children = item.children ? flattenNav(item.children) : []
+    if (item.page === false || (children.length > 0 && children.some(child => child.path === item.path))) {
+      return children
+    }
+    const { children: _children, ...page } = item
+    return [page, ...children]
+  })
+}
+
 /**
  * Mark which navigation groups should start open: only the ones that contain
  * the current page. Nuxt UI's own check compares paths exactly, so it fails
