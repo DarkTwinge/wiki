@@ -194,6 +194,30 @@ write which page the image is for, and drag the picture straight into the
 comment box. GitHub will accept it there. A maintainer will add it to the
 wiki for you.
 
+### Adding YouTube videos
+
+A YouTube video is a short block in the page. Paste it where you want the
+video to appear. The site shows the thumbnail, and the video plays when a
+reader presses play.
+
+1. Open the video on YouTube.
+2. Copy the video id from the address bar. In
+   `https://www.youtube.com/watch?v=35SKawn2SDI`, the id is `35SKawn2SDI`
+   (the part after `v=`). A short link such as `https://youtu.be/35SKawn2SDI`
+   uses the same id, the part after the slash.
+3. Add this to the page, with your id, the video's title, and one sentence
+   about why it is here:
+
+```markdown
+::youtube{video-id="35SKawn2SDI" title="Ultima Online Retrospective | The Last Hurrah"}
+YouTuber Majuular played on this shard for his popular Ultima Online retrospective.
+::
+```
+
+Keep both `::` lines. They mark the start and end of the video block. The
+title is shown on the card and read out for visually impaired readers. The
+sentence under it is the caption. Readers can also open the video on YouTube.
+
 ### Not comfortable editing?
 
 You can still help. [Open an issue](https://github.com/In-Mani-Ylem/wiki/issues/new)
