@@ -5,7 +5,7 @@ The community wiki for the **In Mani Ylem** Ultima Online shard.
 **Read it here: <https://in-mani-ylem.github.io/wiki/>**
 
 Many pages were imported from the old 2007 wiki and are marked with a yellow
-*"Imported from the legacy wiki"* banner. A lot of that information is out of
+_"Imported from the legacy wiki"_ banner. A lot of that information is out of
 date, so **we need your help** fixing it. You don't need to know how to code.
 
 ---
@@ -25,21 +25,25 @@ Every page on the wiki is a text file in the
 [`content`](https://github.com/In-Mani-Ylem/wiki/tree/main/content) folder.
 The folders match the sections of the site:
 
-| On the website | File in the `content` folder |
-| --- | --- |
-| `/server/rules/` | `01.server/02.rules.md` |
-| `/server/getting-started/installation-guide/` | `01.server/03.getting-started/02.installation-guide.md` |
-| `/gameplay/housing/house-decay/` | `02.gameplay/06.housing/01.house-decay.md` |
-| `/skills/anatomy/` | `03.skills/02.anatomy.md` |
+| On the website                                | File in the `content` folder                   |
+| --------------------------------------------- | ---------------------------------------------- |
+| `/server/rules/`                              | `server/rules.md`                              |
+| `/server/getting-started/installation-guide/` | `server/getting-started/installation-guide.md` |
+| `/gameplay/housing/house-decay/`              | `gameplay/housing/house-decay.md`              |
+| `/skills/anatomy/`                            | `skills/anatomy.md`                            |
 
-The numbers at the start of file and folder names (`03.`, `12.`) only control
-the **order** pages appear in the menu. They are not part of the web address.
+The file name matches the web address. `skills/anatomy.md` is the page at
+`/skills/anatomy/`.
+
+Where a page sits in the menu comes from `sidebar_position` in the `---`
+block at the top of the file. Lower numbers appear first. A folder uses the
+same line in the `.navigation.yml` file inside that folder.
 
 ### 3. Edit the page
 
 1. Open the file on GitHub and click the **pencil icon** (✏️) at the top right
    of the file.
-2. If GitHub says *"You need to fork this repository to propose changes"*,
+2. If GitHub says _"You need to fork this repository to propose changes"_,
    click **Fork this repository**. This is normal and safe. It gives you your
    own copy to work in.
 3. Change the text.
@@ -49,9 +53,10 @@ symbols:
 
 ```markdown
 ## A heading
+
 ### A smaller heading
 
-Normal text. **Bold text.** *Italic text.*
+Normal text. **Bold text.** _Italic text._
 
 - A bullet point
 - Another bullet point
@@ -74,7 +79,7 @@ it alone**, with one exception:
 
 1. Click the green **Commit changes…** button.
 2. In the box, write a short summary of what you changed, for example
-   *"Update house decay times"*.
+   _"Update house decay times"_.
 3. Click **Propose changes**, then **Create pull request** on the next page.
 
 That's it. A maintainer will look over your change, and if it looks good it is
@@ -107,20 +112,23 @@ through a fork. If you've been added as a contributor:
 ### Adding a brand new page
 
 1. Open the folder where the page belongs (for example
-   [`content/02.gameplay/03.dungeons`](https://github.com/In-Mani-Ylem/wiki/tree/main/content/02.gameplay/03.dungeons)).
+   [`content/gameplay/dungeons`](https://github.com/In-Mani-Ylem/wiki/tree/main/content/gameplay/dungeons)).
 2. Click **Add file → Create new file**.
-3. Name it with a number, a short lowercase name and `.md`, for example
-   `02.my-dungeon.md`. Use dashes instead of spaces. The number decides where
-   it shows up in the menu.
+3. Name it with a short lowercase name and `.md`, for example
+   `my-dungeon.md`. Use dashes instead of spaces.
 4. Paste this at the top, then write your page underneath:
 
    ```markdown
    ---
    title: "My Dungeon"
+   sidebar_position: 2
    ---
 
    Write your page here.
    ```
+
+   `sidebar_position` is where the page sits in the menu. Look at the other
+   pages in the folder and use the next number (and adjust the others as needed).
 
 5. Click **Commit changes…** → **Propose changes** → **Create pull request**,
    same as above. (Contributors with edit access can choose between committing
@@ -164,7 +172,7 @@ Readers can click an image on the site to view it larger.
 
 1. Open [`public/images`](https://github.com/In-Mani-Ylem/wiki/tree/main/public/images),
    click **Add file → Upload files**, and drag your image in.
-2. Commit it directly to `main` (see *Wiki contributors* above).
+2. Commit it directly to `main` (see _Wiki contributors_ above).
 3. Edit the page and add the `![…](/images/…)` line, then commit that too.
 
 Do the upload first so the image exists by the time the page refers to it.
@@ -241,7 +249,7 @@ the site stays live.
 ### Adding wiki contributors
 
 Giving someone **Write** access lets them edit pages directly (see
-*Wiki contributors* above) without being able to change repository settings.
+_Wiki contributors_ above) without being able to change repository settings.
 
 **Best for several helpers: a team**
 
@@ -263,13 +271,13 @@ this repo only.
 
 **Roles in short**
 
-| Role | What it's for |
-| --- | --- |
-| Read | Anyone. The repo is public, so everybody can already read it. |
-| Write | Wiki contributors. They can edit pages, commit and merge pull requests. |
+| Role  | What it's for                                                                 |
+| ----- | ----------------------------------------------------------------------------- |
+| Read  | Anyone. The repo is public, so everybody can already read it.                 |
+| Write | Wiki contributors. They can edit pages, commit and merge pull requests.       |
 | Admin | Trusted maintainers. They can also change settings, such as Pages and access. |
 
-Anyone *without* access can still contribute by forking and opening a pull
+Anyone _without_ access can still contribute by forking and opening a pull
 request, as described at the top of this page.
 
 **Optional: require reviews.** If you'd rather no one commits straight to

@@ -1,5 +1,8 @@
 <script setup lang="ts">
-const { data: navigation } = await useAsyncData('navigation', () => queryCollectionNavigation('content'))
+const { data: navigation } = await useAsyncData('navigation', async () => {
+  const items = await queryCollectionNavigation('content', ['sidebar_position'])
+  return sortBySidebarPosition(items ?? [])
+})
 const { data: files } = useLazyAsyncData('search', () => queryCollectionSearchSections('content'), {
   server: false,
 })

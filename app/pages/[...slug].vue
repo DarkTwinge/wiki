@@ -18,9 +18,8 @@ if (!page.value) {
   throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 }
 
-const { data: surround } = await useAsyncData('surround-' + route.path, () => {
-  return queryCollectionItemSurroundings('content', route.path)
-})
+// Built from the sorted menu, so previous/next follows sidebar_position rather than the filename.
+const surround = computed(() => pageSurround(navigation?.value ?? [], page.value?.path ?? ''))
 
 // Folders without an index page (such as "Circles") have nothing to link to,
 // so their breadcrumb entry is shown as plain text instead of a dead link.
@@ -28,7 +27,7 @@ const breadcrumb = computed(() =>
   mapContentNavigation(
     findPageBreadcrumb(navigation?.value ?? [], page.value?.path)
       .map(item => (item.page === false ? { ...item, path: '' } : item)),
-  ).map(({ icon, ...link }) => link),
+  ).map(({ icon, sidebar_position, ...link }) => link),
 )
 
 useSeoMeta({
